@@ -14,6 +14,8 @@ button{font:inherit;color:inherit;cursor:pointer;min-height:48px;border-radius:1
 button:focus-visible,summary:focus-visible{outline:3px solid var(--go);outline-offset:2px}
 h1,h2,h3,p{margin:0}h2{font-size:28px;line-height:1.25}h3{font-size:20px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* Older iPads (before iPadOS 17.5) do not know light-dark(): use the light colours. */
+@supports not (color:light-dark(#fff,#000)){:root,:root[data-sub]{color-scheme:light;--bg:#fff;--ink:#14161f;--soft:#fdeee4;--line:#c9cee0;--link:#a3420a;--ok:#0b6b4b;--okbg:#dcf5e9;--no:#b3261e;--nobg:#fde7e4}}
 </style>
 </head><body>
 <style>
