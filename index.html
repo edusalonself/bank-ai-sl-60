@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Math AI SL: 60 exam questions</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#11141d);--ink:light-dark(#14161f,#eef0f7);--soft:light-dark(#fdeee4,#3a2417);--line:light-dark(#c9cee0,#3a4260);--bm:#2446c8;--es:#0b6b4b;--ma:#a3420a;--main:var(--ma);--link:light-dark(#a3420a,#ffb68a);--go:#ffd23f;--ok:light-dark(#0b6b4b,#6fdcae);--okbg:light-dark(#dcf5e9,#12372a);--no:light-dark(#b3261e,#ffaaa2);--nobg:light-dark(#fde7e4,#43201d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:18px/1.6 "Zen Kaku Gothic New","Hiragino Sans",sans-serif;overflow-x:clip;touch-action:manipulation}
+button{font:inherit;color:inherit;cursor:pointer;min-height:48px;border-radius:12px;border:2px solid var(--line);background:var(--bg);padding:8px 18px}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--go);outline-offset:2px}
+h1,h2,h3,p{margin:0}h2{font-size:28px;line-height:1.25}h3{font-size:20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head><body>
+<style>
+header{background:var(--main);color:#fff;padding:18px max(4vw,16px) 0}
+.in{max-width:1160px;margin:auto}
+.top{display:flex;gap:12px 20px;align-items:center;justify-content:space-between}
+h1{font-size:clamp(24px,3.6vw,36px);font-weight:900;line-height:1.15}
+.home{flex:none;border-color:#fff;background:none;color:#fff;font-weight:700}
+.goal{margin-top:8px;padding-bottom:18px;max-width:64ch}
+main{padding:28px max(4vw,16px) 60px}
+main .in{display:grid;gap:20px}
+.go{background:var(--go);border-color:var(--go);color:#14161f;font-weight:700;justify-self:start;min-width:160px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.xq{background:#fff;color:#14161f;border:1px solid var(--line);border-radius:14px;padding:18px 20px;display:grid;gap:14px;font-size:19px;overflow-x:auto}
+.xq table{border-collapse:collapse;margin:12px 0}.xq th,.xq td{border:1px solid #9aa1b5;padding:6px 12px;text-align:center;white-space:nowrap}.xq th{background:#eef1f8;text-align:left}
+.xq svg{display:block;width:100%;height:auto;margin-top:12px}.xp{display:flex;gap:10px}.xp b{flex:none}.xp span:last-child{margin-left:auto;flex:none;font-weight:700}
+.ms{display:grid;gap:8px}.ms button{display:flex;gap:12px;align-items:center;text-align:left;width:100%}.ms i{flex:none;width:28px;height:28px;border:2px solid currentColor;border-radius:8px;display:grid;place-content:center;font-style:normal;font-weight:900}.ms small{margin-left:auto;flex:none;font-size:14px;font-weight:700}
+.nums{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}.nums button{text-align:left;display:flex;gap:10px;justify-content:space-between;align-items:center;padding:8px 14px;line-height:1.3}.nums b{flex:none}.nums span:last-child{flex:none;margin-left:auto;font-weight:700}
+.nums .good{background:var(--okbg);border-color:var(--ok)}.nums .weak{background:var(--nobg);border-color:var(--no)}
+.bar{height:10px;border-radius:9px;background:var(--soft);overflow:hidden}.bar i{display:block;height:100%;background:var(--main)}
+.box{background:var(--soft);border-radius:16px;padding:16px 20px;display:grid;gap:10px}
+button.ok,.ok2,.opts button.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:700}
+button.no,.opts button.no{background:var(--nobg);border-color:var(--no);color:var(--no)}
+.hint{background:var(--soft);border-radius:10px;padding:8px 14px}
+</style>
+<header><div class="in"><div class="top"><h1 id="title">Math AI SL: 60 exam questions</h1><button class="home" data-a="home" id="home">All questions</button></div><p class="goal" id="goal"></p></div></header>
+<main><div class="in" id="view"></div></main>
+<script src="config.js"></script>
+<script src="exam.js"></script>
+<script>
+{
+const KEY='ai-sl-60-v1',LOG='ai-sl-60-log',$=i=>document.getElementById(i);
+let st={view:'home',ex:{}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch{}};
+// Progress records: sent only from a device opened with the teacher's link (#r-CODE). Kept in a queue until the sheet answers.
+const readLog=()=>{try{return JSON.parse(localStorage.getItem(LOG))||{}}catch{return{}}};
+let log={code:'',q:[],...readLog()},busy=false;
+const saveLog=()=>{try{localStorage.setItem(LOG,JSON.stringify(log))}catch{}};
+const linkCode=()=>{const m=location.hash.match(/^#r-([a-z0-9]{16})$/);if(m&&m[1]!==log.code){log.code=m[1];saveLog()}};linkCode();
+const recording=()=>!!(log.code&&window.LOG_URL);
+async function flush(){if(busy||!recording()||!log.q.length)return;busy=true;
+try{while(log.q.length){const r=await fetch(LOG_URL,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({...log.q[0],code:log.code})}),a=await r.json();
+if(!a.ok&&a.error!=='bad')break;log.q.shift();saveLog()}}catch{}busy=false;const n=$('sync');if(n)n.textContent=syncText()}
+const syncText=()=>recording()?'Your teacher can see your progress and quiz results.'+(log.q.length?' '+log.q.length+' not sent yet. They will be sent when you are online.':''):'';
+const uid=()=>Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10);
+const reportExam=(i,e,q)=>{if(!recording())return;log.q.push({id:uid(),at:Date.now(),sub:'Exam',day:i+1,step:'exam',quiz:e.got+'/'+total(q),missed:q.parts.map((p,j)=>ticks(e,j)<p[1].length?`(${'abcdef'[j]}) ${ticks(e,j)}/${p[1].length}`:'').filter(Boolean).join(' | '),hints:e.hint?'Hint':'',redo:!!e.redo});saveLog();flush()};
+// Exam questions: st.ex[i] = {open: parts shown, t: {'part-line': 1}, hint, got: saved score}
+const total=q=>q.parts.reduce((a,p)=>a+p[1].length,0),ex=i=>(st.ex??={})[i]??={open:0,t:{}},examDone=()=>Object.values(st.ex||{}).filter(x=>x.got!=null).length;
+const ticks=(e,p)=>Object.keys(e.t).filter(k=>e.t[k]&&(p==null||k.startsWith(p+'-'))).length;
+const nextExam=from=>{for(let k=0;k<EXAM.length;k++){const i=(from+k)%EXAM.length;if(st.ex?.[i]?.got==null)return i}return-1};
+function examHub(){const done=EXAM.map((q,i)=>i).filter(i=>st.ex?.[i]?.got!=null),got=done.reduce((a,i)=>a+st.ex[i].got,0),max=done.reduce((a,i)=>a+total(EXAM[i]),0),n=nextExam(0);
+return`<div class="bar"><i style="width:${done.length/.6}%"></i></div><div class="row">${n>=0?`<button class="go" data-a="open" data-v="x${n}">${done.length?'Continue':'Start'}: Question ${n+1}</button>`:'<b>You finished all 60 questions.</b>'}${done.length?`<span>${done.length} of 60 done. Marks: <b>${got} of ${max}</b> (${Math.round(got/max*100)}%)</span>`:'<span>Do one or two a day. In the real Paper 1 you have a little more than 1 minute for each mark.</span>'}</div>${[...new Set(EXAM.map(q=>q.area))].map(a=>`<h2>${a}</h2><div class="nums">${EXAM.map((q,i)=>q.area!==a?'':`<button data-a="open" data-v="x${i}" class="${st.ex?.[i]?.got==null?'':st.ex[i].got/total(q)>=.6?'good':'weak'}"><b>${i+1}</b><span>${q.title}</span><span>${st.ex?.[i]?.got==null?'['+total(q)+']':st.ex[i].got+'/'+total(q)}</span></button>`).join('')}</div>`).join('')}`}
+function examView(i){const q=EXAM[i],e=ex(i),N=q.parts.length,tot=total(q),all=e.open>=N,saved=e.got!=null;
+return`<div class="xq"><div>${q.stem}</div>${q.parts.map((p,j)=>`<div class="xp"><b>(${'abcdef'[j]})</b><span>${p[0]}</span><span>[${p[1].length}]</span></div>`).join('')}</div><p>Write your full working in your notebook. At the top: “Question ${i+1}”. Check the answer only after you try. Total: ${tot} marks, about ${Math.round(tot*1.1)} minutes.</p>
+${e.hint?`<p class="hint"><b>Hint</b> ${q.hint}</p>`:`<div><button data-a="xhint" data-v="${i}">Show a hint</button></div>`}
+${q.parts.slice(0,e.open).map((p,j)=>`<div class="box"><h3>(${'abcdef'[j]}) ${ticks(e,j)} of ${p[1].length}</h3><div class="ms">${p[1].map((m,k)=>{const on=e.t[j+'-'+k];return`<button data-a="xtick" data-v="${i}|${j}-${k}" class="${on?'ok':''}" aria-pressed="${!!on}"><i>${on?'✓':''}</i><span>${m.slice(2)}</span><small>${{M:'method',A:'answer',R:'reason'}[m[0]]}</small></button>`}).join('')}</div></div>`).join('')}
+${e.open?`<p>Tap each line that you have in your notebook. Each line is 1 mark. If the answer is correct, you also get the method marks.</p>`:''}
+${all?`<div class="row"><b style="font-size:24px">${ticks(e)} of ${tot} marks</b><button class="${saved?'':'go'}" data-a="xsave" data-v="${i}">${saved?'Save again':'Save my marks'}</button>${saved?(nextExam(i)>=0?`<button class="go" data-a="open" data-v="x${nextExam(i)}">Next question</button>`:'')+`<button data-a="xredo" data-v="${i}">Try this question again</button>`:''}</div>${saved?`<p role="status">Saved: ${e.got} of ${tot}. ${e.got===tot?'Full marks.':'Write the lines you missed in your notebook.'}</p>`:''}`:`<div><button class="go" data-a="xshow" data-v="${i}">I tried it. Show the answer to (${'abcdef'[e.open]})</button></div>`}`}
+function draw(){const v=st.view,home=v==='home';$('home').hidden=home;
+if(home){$('title').textContent='Math AI SL: 60 exam questions';$('goal').textContent='Paper 1 level, with your calculator. Do them in any order.';$('view').innerHTML=examHub()+(recording()?`<p id="sync" role="status">${syncText()}</p>`:'')}
+else{const i=+v.slice(1);$('title').textContent=`Question ${i+1}: ${EXAM[i].title}`;$('goal').textContent=EXAM[i].area;$('view').innerHTML=examView(i)}save()}
+const A={
+home(){st.view='home';return 1},
+open(v){st.view=v;return 1},
+xhint(v){ex(v).hint=true},
+xshow(v){ex(v).open++},
+xtick(v){const[i,k]=v.split('|'),e=ex(i);e.t[k]=!e.t[k]},
+xsave(v){const e=ex(v),q=EXAM[v];e.got=ticks(e);reportExam(+v,e,q)},
+xredo(v){st.ex[v]={open:0,t:{},redo:true};return 1},
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const top=A[b.dataset.a](b.dataset.v);draw();if(top)scrollTo(0,0)});
+addEventListener('hashchange',()=>{linkCode();draw();flush()});addEventListener('online',flush);document.addEventListener('visibilitychange',()=>{if(!document.hidden)flush()});
+try{const v=JSON.parse(localStorage.getItem(KEY));if(v?.ex&&(v.view==='home'||/^x\d+$/.test(v.view)&&EXAM[v.view.slice(1)]))st=v}catch{}
+draw();flush();
+}
+</script></body></html>
